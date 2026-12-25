@@ -22,7 +22,7 @@ export const EnergyCampaign: React.FC = () => {
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 42%, #173451 0%, #09182B 42%, #030811 100%)", color: "#F7F2E8", fontFamily: "Vazirmatn, sans-serif", overflow: "hidden" }}>
       <AbsoluteFill style={{ opacity: 0.2, backgroundImage: "linear-gradient(rgba(84,200,232,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(84,200,232,.08) 1px, transparent 1px)", backgroundSize: "72px 72px", transform: `perspective(900px) rotateX(62deg) translateY(${cameraDrift}px) scale(1.7)`, transformOrigin: "50% 65%" }} />
       <AbsoluteFill style={{ opacity: isTower ? 0.92 : isCharacter ? 0.76 : 0.35, transform: `scale(${isTower ? 1.03 : 0.94}) translateY(${isTower ? -25 : 15}px)` }}>
-        <EnergyHeroScene mode={isTower ? "tower" : "character"} speaking={isCharacter} />
+        <EnergyHeroScene mode={isTower ? "tower" : "character"} speaking={false} />
       </AbsoluteFill>
       {Array.from({ length: 36 }, (_, i) => {
         const x = (i * 83 + 19) % 1080;
