@@ -1,21 +1,29 @@
-name: Install dependencies and validate Remotion
-
+name: Install, validate and render campaign
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Install npm dependencies
         run: npm install
+      - name: TypeScript validation
+        run: npm run check
       - name: Validate Remotion composition
         run: npm run build
+      - name: Install Remotion browser
+        run: npx remotion browser ensure
+      - name: Render vertical campaign
+        run: npm run render
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gonbad-energy-campaign
+          path: out/energy-campaign.mp4
+          if-no-files-found: error
