@@ -7,7 +7,8 @@
     "dev": "remotion studio src/index.ts",
     "build": "remotion compositions src/index.ts",
     "render": "remotion render src/index.ts EnergyCampaign out/energy-campaign.mp4",
-    "still": "remotion still src/index.ts EnergyCampaign out/poster.png --frame=150"
+    "still": "remotion still src/index.ts EnergyCampaign out/poster.png --frame=150",
+    "check": "tsc --noEmit"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
@@ -16,7 +17,8 @@
     "remotion": "^4.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "three": "^0.182.0"
+    "three": "^0.182.0",
+    "@react-three/fiber": "^9.1.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
